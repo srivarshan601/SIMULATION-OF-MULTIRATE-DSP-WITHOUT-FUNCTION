@@ -1,4 +1,4 @@
-# EXP 6 : SPEECH RECOGNITION USING SCILAB
+# EXP 6 : SIMULATION OF MULTIRATE DSP WITHOUT FUNCTION
 
 ## AIM: 
 
@@ -8,10 +8,31 @@ To perform and verify multirate DSP without function using SCILAB.
 PC installed with SCILAB. 
 
 ## PROGRAM : 
+clc; clear; close;
 
-//  SPEECH RECOGNITION USING SCILAB
+// Input sequence x = [1 2 3 4]; N = length(x); n = 0:N-1;
+
+// Plot input signal subplot(3,1,1); plot2d3(n,x); xlabel("n"); ylabel("Amplitude"); title("Input Signal");
+
+// Upsampling by factor L=2 L = 2; xu = zeros(1,N*L);
+
+for i = 1:N xu((i-1)*L+1) = x(i); end
+
+nu = 0:length(xu)-1;
+
+// Plot upsampled signal subplot(3,1,2); plot2d3(nu,xu); xlabel("n"); ylabel("Amplitude"); title("Upsampled Signal");
+
+// Downsampling by factor M=2 M = 2; xd = [];
+
+for i = 1:M:length(xu) xd = [xd xu(i)]; end
+
+nd = 0:length(xd)-1;
+
+// Plot downsampled signal subplot(3,1,3); plot2d3(nd,xd); xlabel("n"); ylabel("Amplitude"); title("Downsampled Signal");
+
 
 ## OUTPUT: 
+<img width="751" height="572" alt="image" src="https://github.com/user-attachments/assets/fa8b4e8a-e5df-46b5-804a-21555eeeaeaa" />
 
 
 ## RESULT: 
